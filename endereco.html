@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Endereço | Duartes Beauty</title>
+  <meta name="description" content="Endereço da Duartes Beauty: Rua Luiz Cesário de Melo, 185, Nova Descoberta, Recife.">
+  <meta name="theme-color" content="#4B5738">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="site-header" id="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">
+        <img src="assets/images/logo.png" alt="Duartes Beauty" class="logo__image">
+      </a>
+      <nav class="nav" id="nav">
+        <a href="index.html" class="nav__link">Início</a>
+        <a href="servicos.html" class="nav__link">Serviços</a>
+        <a href="cursos.html" class="nav__link">Cursos</a>
+        <a href="contatos.html" class="nav__link">Contatos</a>
+        <a href="endereco.html" class="nav__link" aria-current="page">Endereço</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1 class="section-title">Como chegar</h1>
+        <p class="section-lead">Estamos te esperando no endereço abaixo.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container contato-grid">
+
+        <div class="reveal">
+          <address class="endereco-bloco">
+            <strong>Rua Luiz Cesário de Melo, 185</strong><br>
+            Nova Descoberta<br>
+            Recife — PE
+          </address>
+
+          <a href="https://maps.app.goo.gl/o3FUh2aGc7i3r8di7" target="_blank" rel="noopener" class="instagram__button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Abrir no Google Maps
+          </a>
+        </div>
+
+        <div class="reveal">
+          <div class="contato-map contato-map--embed">
+            <iframe
+              src="https://www.google.com/maps?q=Rua+Luiz+Ces%C3%A1rio+de+Melo%2C+185%2C+Nova+Descoberta%2C+Recife+-+PE&output=embed"
+              width="100%" height="100%" style="border:0;" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Mapa com a localização da Duartes Beauty">
+            </iframe>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <p class="cta__text">Agende seu horário!</p>
+        <a href="contatos.html" class="cta__button">Agendar agora</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

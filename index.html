@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Duartes Beauty | Sobrancelhas, Cílios e Estética</title>
+  <meta name="description" content="Duartes Beauty: design de sobrancelhas, cílios, limpeza de pele, unhas e micropigmentação. Cuidado com segurança, qualidade e excelência desde 2017.">
+  <meta name="theme-color" content="#4B5738">
+
+  <!-- Compartilhamento em redes sociais -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Duartes Beauty">
+  <meta property="og:description" content="Design de sobrancelhas, cílios, limpeza de pele, unhas e micropigmentação com segurança e excelência.">
+  <meta property="og:image" content="assets/images/equipe.svg">
+  <meta property="og:locale" content="pt_BR">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header" id="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">
+        <img src="assets/images/logo.png" alt="Duartes Beauty" class="logo__image">
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="index.html" class="nav__link" aria-current="page">Início</a>
+        <a href="servicos.html" class="nav__link">Serviços</a>
+        <a href="cursos.html" class="nav__link">Cursos</a>
+        <a href="contatos.html" class="nav__link">Contatos</a>
+        <a href="endereco.html" class="nav__link">Endereço</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== VÍDEO DE APRESENTAÇÃO =====
+         Player contínuo: autoplay + loop + muted (mudo é exigido pelos
+         navegadores pra autoplay funcionar sem precisar clicar em play).
+         EDITE AQUI: troque o arquivo em assets/videos/hero.mp4 pelo vídeo real. -->
+    <section class="hero-video" aria-label="Vídeo de apresentação">
+      <video class="hero-video__el" autoplay muted loop playsinline poster="assets/images/video-poster.svg">
+        <source src="assets/videos/video.mp4" type="video/mp4">
+      </video>
+    </section>
+
+    <!-- ===== QUEM SOMOS ===== -->
+    <section class="section quem-somos">
+      <div class="container quem-somos__grid">
+        <div class="quem-somos__text reveal">
+          <h2 class="section-title">Quem somos?</h2>
+          <p>
+            Duartes Beauty foi algo que Deus colocou em nossos corações desde 2017 para
+            fazermos o que mais amamos fazer: cuidar. Mãe e filha em um só propósito de
+            elevar autoestimas a cada momento que a cliente entra com segurança, qualidade
+            e excelência. Trabalhamos com: cílios, design de sobrancelhas, extensão de
+            cílios, limpeza de pele, microagulhamento, peeling químico, revitalização
+            facial e labial, depilação, unhas e micropigmentação de sobrancelhas.
+          </p>
+        </div>
+        <div class="quem-somos__media reveal">
+          <img src="assets/images/foto.jpg" alt="Equipe Duartes Beauty" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== O QUE VOCÊ PROCURA (carrossel de categorias, avança sozinho) ===== -->
+    <section class="section categorias">
+      <div class="container">
+        <h2 class="section-title reveal">O que você procura?</h2>
+
+        <div class="carousel carousel--categorias" data-carousel data-autoplay="5000">
+          <div class="carousel__viewport">
+            <ul class="carousel__track" data-carousel-track>
+              <li class="carousel__slide carousel__slide--card">
+                <a href="servicos.html#sobrancelhas" class="categoria-card">
+                  <img src="assets/images/micro_antes_e_depois.jpeg" alt="Micropigmentação de sobrancelhas" loading="lazy">
+                  <span class="categoria-card__label">Sobrancelhas</span>
+                </a>
+              </li>
+              <li class="carousel__slide carousel__slide--card">
+                <a href="servicos.html#cilios" class="categoria-card">
+                  <img src="assets/images/cilios.jpeg" alt="Extensão de cílios" loading="lazy">
+                  <span class="categoria-card__label">Cílios</span>
+                </a>
+              </li>
+              <li class="carousel__slide carousel__slide--card">
+                <a href="servicos.html#pele" class="categoria-card">
+                  <img src="assets/images/antes_e_depois.jpeg" alt="Limpeza de pele" loading="lazy">
+                  <span class="categoria-card__label">Pele</span>
+                </a>
+              </li>
+              <li class="carousel__slide carousel__slide--card">
+                <a href="servicos.html#unhas" class="categoria-card">
+                  <img src="assets/images/unhas_pretas.jpeg" alt="Unhas" loading="lazy">
+                  <span class="categoria-card__label">Unhas</span>
+                </a>
+              </li>
+              <li class="carousel__slide carousel__slide--card">
+                <a href="servicos.html#depilacao" class="categoria-card">
+                  <img src="assets/images/depilacao.png" alt="Depilação" loading="lazy">
+                  <span class="categoria-card__label">Depilação</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <button class="carousel__arrow carousel__arrow--prev" data-carousel-prev aria-label="Categoria anterior">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button class="carousel__arrow carousel__arrow--next" data-carousel-next aria-label="Próxima categoria">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== INSTAGRAM ===== -->
+    <section class="section instagram" aria-label="Instagram da Duartes Beauty">
+      <div class="container instagram__grid">
+        <div class="instagram__text reveal">
+          <p class="instagram__eyebrow">@duartesbeauty</p>
+          <h2 class="section-title">Nos siga no Instagram</h2>
+          <p>
+            Lá a gente mostra o antes e depois dos atendimentos, avisa sobre promoções
+            e também compartilha dicas de beleza e autocuidado toda semana. Se você
+            quer se inspirar (e não perder nenhuma novidade), é o melhor lugar pra
+            acompanhar de pertinho o dia a dia do estúdio.
+          </p>
+          <a href="https://www.instagram.com/duartesbeauty/" target="_blank" rel="noopener" class="instagram__button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+            Seguir no Instagram
+          </a>
+        </div>
+        <div class="instagram__gallery reveal">
+          <a href="https://www.instagram.com/reel/DN8fNtJjnMQ/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener"><img src="assets/images/post1.png" alt="Publicação do Instagram" loading="lazy"></a>
+          <a href="https://www.instagram.com/p/DFVWVczuzbX/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener"><img src="assets/images/post2.png" alt="Publicação do Instagram" loading="lazy"></a>
+          <a href="https://www.instagram.com/p/DU3OFHMDikP/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener"><img src="assets/images/post3.png" alt="Publicação do Instagram" loading="lazy"></a>
+          <a href="https://www.instagram.com/p/DbjTrDblKZ3/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener"><img src="assets/images/antes_e_depois.jpeg" alt="Publicação do Instagram" loading="lazy"></a>
+          <a href="https://www.instagram.com/reel/DWT8aHFDpkw/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener"><img src="assets/images/post5.png" alt="Publicação do Instagram" loading="lazy"></a>
+          <a href="https://www.instagram.com/reel/DGtQ3g2R69B/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener"><img src="assets/images/post6.png" alt="Publicação do Instagram" loading="lazy"></a>
+        </div>
+      </div>
+    </section>
+ 
+  </main>
+
+    <section class="cta">
+      <div class="container">
+        <p class="cta__text">Agende seu horário!</p>
+        <a href="contatos.html" class="cta__button">Agendar agora</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

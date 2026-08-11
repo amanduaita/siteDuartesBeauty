@@ -1,0 +1,626 @@
+/* =========================================================
+   DUARTES BEAUTY — design tokens
+   ========================================================= */
+:root {
+  --cream:        #F6F2E9;
+  --cream-soft:   #FBF9F4;
+  --sage:         #96A177;
+  --sage-light:   #C9D0B4;
+  --olive-dark:   #4B5738;
+  --olive-deep:   #3C4630;
+  --ink:          #3A3A32;
+  --ink-soft:     #6B6B5F;
+  --white:        #FFFFFF;
+
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body:    'Jost', sans-serif;
+
+  --radius: 4px;
+  --gap: clamp(1rem, 2vw, 2rem);
+  --container: 1180px;
+
+  --ease: cubic-bezier(.4, 0, .2, 1);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
+.section--tight { padding-top: clamp(1.5rem, 4vw, 2.5rem); }
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  color: var(--olive-dark);
+  margin: 0 0 1.5rem;
+}
+.section-lead {
+  font-size: .95rem;
+  line-height: 1.75;
+  color: var(--ink-soft);
+  max-width: 640px;
+  margin: -0.75rem 0 2rem;
+}
+
+/* Respect reduced motion preference across the whole site */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--cream-soft);
+  border-bottom: 1px solid rgba(0,0,0,.06);
+  transition: box-shadow .3s var(--ease), background .3s var(--ease);
+}
+.site-header.is-scrolled { box-shadow: 0 4px 16px rgba(0,0,0,.06); }
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: .75rem;
+  padding-bottom: .75rem;
+}
+
+.logo { display: flex; align-items: center; }
+.logo__image { height: 44px; width: auto; display: block; }
+
+.nav { display: flex; gap: clamp(1.5rem, 4vw, 3rem); }
+.nav__link {
+  font-size: .85rem;
+  letter-spacing: .04em;
+  color: var(--ink);
+  position: relative;
+  padding: .25rem 0;
+}
+.nav__link::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 0; height: 1px;
+  background: var(--olive-dark);
+  transition: width .25s var(--ease);
+}
+.nav__link:hover::after { width: 100%; }
+.nav__link[aria-current="page"] { color: var(--olive-dark); font-weight: 500; }
+.nav__link[aria-current="page"]::after { width: 100%; }
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 32px; height: 32px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+.nav-toggle span {
+  display: block;
+  height: 2px;
+  background: var(--olive-dark);
+  border-radius: 2px;
+  transition: transform .25s var(--ease), opacity .25s var(--ease);
+}
+
+/* =========================================================
+   REVEAL ON SCROLL (toggled by IntersectionObserver in JS)
+   ========================================================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .7s var(--ease), transform .7s var(--ease);
+}
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+/* =========================================================
+   PAGE HERO (páginas internas: Serviços, Cursos, Contatos)
+   ========================================================= */
+.page-hero { padding: clamp(2rem, 5vw, 3.5rem) 0 0; text-align: center; }
+.page-hero .section-lead { margin-left: auto; margin-right: auto; }
+
+/* =========================================================
+   VÍDEO DE APRESENTAÇÃO (hero)
+   ========================================================= */
+.hero-video {
+  width: 100%;
+  max-height: 70vh;
+  overflow: hidden;
+  background: var(--olive-dark);
+}
+.hero-video__el {
+  width: 100%;
+  height: 100%;
+  max-height: 70vh;
+  object-fit: cover;
+  display: block;
+}
+
+/* =========================================================
+   QUEM SOMOS
+   ========================================================= */
+.quem-somos__grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+}
+.quem-somos__text p {
+  font-size: .95rem;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+.quem-somos__media img {
+  border-radius: var(--radius);
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+
+/* =========================================================
+   CARROSSEL (compartilhado por pacotes e categorias)
+   ========================================================= */
+.carousel { position: relative; }
+
+.carousel__viewport {
+  overflow: hidden;
+}
+
+.carousel__track {
+  display: flex;
+  transition: transform .45s var(--ease);
+  will-change: transform;
+}
+
+.carousel__slide {
+  flex: 0 0 100%;
+  padding: 0 .5rem;
+}
+
+/* Setas: círculo limpo, sem borda pesada, com sombra suave e ícone SVG */
+.carousel__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--white);
+  color: var(--olive-dark);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(59,70,48,.14);
+  transition: background .25s var(--ease), color .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease);
+  z-index: 5;
+}
+.carousel__arrow svg { width: 18px; height: 18px; }
+.carousel__arrow:hover {
+  background: var(--olive-dark);
+  color: var(--cream);
+  transform: translateY(-50%) scale(1.08);
+  box-shadow: 0 12px 28px rgba(59,70,48,.22);
+}
+.carousel__arrow:active { transform: translateY(-50%) scale(.94); }
+.carousel__arrow--prev { left: -6px; }
+.carousel__arrow--next { right: -6px; }
+@media (min-width: 700px) {
+  .carousel__arrow--prev { left: -22px; }
+  .carousel__arrow--next { right: -22px; }
+}
+
+.carousel__dots {
+  display: flex;
+  justify-content: center;
+  gap: .5rem;
+  margin-top: 1.25rem;
+}
+.carousel__dots button {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  border: none;
+  background: var(--sage-light);
+  cursor: pointer;
+  padding: 0;
+  transition: background .25s var(--ease), transform .25s var(--ease);
+}
+.carousel__dots button.is-active {
+  background: var(--olive-dark);
+  transform: scale(1.2);
+}
+
+/* Categorias: carrossel com várias imagens visíveis por vez,
+   deslizando e avançando sozinho em qualquer tamanho de tela */
+.categoria-card {
+  display: block;
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 1;
+  background: var(--sage-light);
+}
+.categoria-card img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform .5s var(--ease);
+}
+.categoria-card:hover img { transform: scale(1.08); }
+.categoria-card__label {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: .6rem;
+  text-align: center;
+  font-size: .8rem;
+  color: var(--white);
+  background: linear-gradient(to top, rgba(59,70,48,.85), transparent);
+}
+
+.categorias .carousel__slide { flex: 0 0 78%; }
+@media (min-width: 560px) { .categorias .carousel__slide { flex: 0 0 46%; } }
+@media (min-width: 860px) { .categorias .carousel__slide { flex: 0 0 31%; } }
+@media (min-width: 1180px) { .categorias .carousel__slide { flex: 0 0 23%; } }
+
+/* =========================================================
+   INSTAGRAM
+   ========================================================= */
+.instagram { background: var(--cream-soft); }
+.instagram__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+}
+.instagram__eyebrow {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--sage);
+  margin: 0 0 .25rem;
+}
+.instagram__text p {
+  font-size: .95rem;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+.instagram__button {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin-top: .5rem;
+  padding: .75rem 1.75rem;
+  border-radius: 999px;
+  background: var(--olive-dark);
+  color: var(--cream);
+  font-size: .85rem;
+  letter-spacing: .04em;
+  transition: background .3s var(--ease);
+}
+.instagram__button:hover { background: var(--olive-deep); }
+.instagram__button svg { width: 16px; height: 16px; }
+.instagram__gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .75rem;
+}
+.instagram__gallery a {
+  display: block;
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 1;
+}
+.instagram__gallery img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform .5s var(--ease);
+}
+.instagram__gallery a:hover img { transform: scale(1.08); }
+@media (min-width: 768px) {
+  .instagram__grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* =========================================================
+   SERVIÇOS (página servicos.html) — cartões com subserviços
+   ========================================================= */
+.servicos-list { display: flex; flex-direction: column; gap: 1.25rem; }
+.servico-card {
+  background: var(--white);
+  border: 1px solid var(--sage-light);
+  border-radius: var(--radius);
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+.servico-card__head {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+}
+.servico-card__img {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.servico-card__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: var(--ink);
+  margin: 0;
+}
+.servico-card__desc {
+  font-size: .85rem;
+  color: var(--ink-soft);
+  margin: .3rem 0 0;
+  line-height: 1.55;
+}
+.servico-card details { margin-top: 1.1rem; border-top: 1px solid var(--sage-light); padding-top: .9rem; }
+.servico-card summary {
+  cursor: pointer;
+  font-size: .85rem;
+  color: var(--olive-dark);
+  font-weight: 500;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.servico-card summary::-webkit-details-marker { display: none; }
+.servico-card summary::before {
+  content: '+';
+  font-size: 1.1rem;
+  line-height: 1;
+  transition: transform .25s var(--ease);
+}
+.servico-card details[open] summary::before { transform: rotate(45deg); }
+.servico-card__sublist {
+  margin-top: .75rem;
+  padding-left: 1.2rem;
+  font-size: .85rem;
+  color: var(--ink-soft);
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+  list-style: disc;
+}
+
+.servico-card__pdf {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin-top: 1rem;
+  font-size: .82rem;
+  color: var(--olive-dark);
+  font-weight: 500;
+  border-bottom: 1px solid var(--sage-light);
+  padding-bottom: 2px;
+  transition: border-color .25s var(--ease), color .25s var(--ease);
+}
+.servico-card__pdf svg { width: 15px; height: 15px; }
+.servico-card__pdf:hover { color: var(--olive-deep); border-color: var(--olive-dark); }
+
+/* =========================================================
+   CURSOS (página cursos.html)
+   ========================================================= */
+.cursos-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+@media (min-width: 768px) { .cursos-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.curso-card {
+  background: var(--white);
+  border: 1px solid var(--sage-light);
+  border-radius: var(--radius);
+  padding: clamp(1.5rem, 3vw, 2rem);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+}
+.curso-card__meta { font-size: .72rem; letter-spacing: .06em; color: var(--sage); text-transform: uppercase; }
+.curso-card__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: var(--ink);
+  margin: 0;
+}
+.curso-card__desc { font-size: .85rem; color: var(--ink-soft); line-height: 1.6; flex-grow: 1; }
+.curso-card__button {
+  align-self: flex-start;
+  padding: .6rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid var(--olive-dark);
+  color: var(--olive-dark);
+  font-size: .8rem;
+  transition: background .25s var(--ease), color .25s var(--ease);
+}
+.curso-card__button:hover { background: var(--olive-dark); color: var(--cream); }
+
+/* =========================================================
+   CONTATOS (página contatos.html)
+   ========================================================= */
+.contato-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+@media (min-width: 768px) { .contato-grid { grid-template-columns: 1fr 1fr; } }
+
+.contato-grid--center {
+  grid-template-columns: 1fr;
+  justify-content: center;
+  text-align: center;
+  max-width: 480px;
+  margin: 0 auto;
+}
+.contato-grid--center .contato-info dt { text-align: center; }
+.contato-grid--center .contato-social { justify-content: center; }
+@media (min-width: 768px) { .contato-grid--center { grid-template-columns: 1fr; } }
+
+.contato-info dt {
+  font-size: .72rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-top: 1.25rem;
+}
+.contato-info dt:first-child { margin-top: 0; }
+.contato-info dd { margin: .3rem 0 0; font-size: .95rem; color: var(--ink); }
+
+.contato-social { display: flex; gap: .75rem; margin-top: 1.5rem; }
+.contato-social a {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--sage-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .25s var(--ease), color .25s var(--ease);
+}
+.contato-social a svg { width: 18px; height: 18px; }
+.contato-social a:hover { background: var(--olive-dark); color: var(--cream); }
+
+.contato-map {
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  background: var(--sage-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--olive-deep);
+  font-size: .85rem;
+  text-align: center;
+  padding: 1.5rem;
+  line-height: 1.6;
+}
+.contato-map--embed { padding: 0; }
+.contato-map--embed iframe { width: 100%; height: 100%; display: block; }
+
+.endereco-bloco {
+  display: block;
+  font-style: normal;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+}
+.endereco-bloco strong { font-family: var(--font-display); font-size: 1.15rem; color: var(--olive-dark); }
+
+/* =========================================================
+   CTA
+   ========================================================= */
+.cta {
+  margin-top: auto;
+  background: var(--olive-deep);
+  padding: clamp(2.5rem, 6vw, 4rem) 0;
+  text-align: center;
+}
+.cta__text {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+  color: var(--cream);
+  margin: 0 0 1.25rem;
+}
+.cta__button {
+  display: inline-block;
+  padding: .75rem 2rem;
+  border: 1px solid var(--cream);
+  border-radius: 999px;
+  color: var(--cream);
+  font-size: .85rem;
+  letter-spacing: .04em;
+  transition: background .3s var(--ease), color .3s var(--ease);
+}
+.cta__button:hover { background: var(--cream); color: var(--olive-deep); }
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.site-footer {
+  background: var(--olive-dark);
+  color: rgba(246,242,233,.8);
+  padding: 2rem 0;
+  text-align: center;
+  font-size: .8rem;
+}
+
+/* =========================================================
+   BREAKPOINTS
+   ========================================================= */
+
+/* Tablet e acima: pacotes mostram 3 por vez sem deslizar
+   (as categorias continuam deslizando em qualquer tamanho — ver acima) */
+@media (min-width: 768px) {
+  .pacotes .carousel__track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; transform: none !important; }
+  .pacotes .carousel__slide { padding: 0; }
+  .pacotes .carousel__arrow,
+  .pacotes .carousel__dots { display: none; }
+}
+
+/* Mobile: menu hambúrguer, 1 slide por vez nos pacotes */
+@media (max-width: 767px) {
+  .nav {
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    flex-direction: column;
+    background: var(--cream-soft);
+    padding: 1rem clamp(1.25rem, 4vw, 2.5rem) 1.5rem;
+    gap: 1rem;
+    border-bottom: 1px solid rgba(0,0,0,.06);
+    transform: translateY(-8px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s var(--ease), transform .25s var(--ease);
+  }
+  .nav.is-open {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .nav-toggle { display: flex; }
+  .nav-toggle.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle.is-open span:nth-child(2) { opacity: 0; }
+  .nav-toggle.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .quem-somos__grid { grid-template-columns: 1fr; }
+  .quem-somos__media { order: -1; }
+
+  .servico-card__head { align-items: flex-start; }
+}
